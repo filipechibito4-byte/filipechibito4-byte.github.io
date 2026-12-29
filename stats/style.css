@@ -1,0 +1,52 @@
+@font-face{font-family:'Baloo 2';font-weight:700 800;src:url(fonts/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:'Nunito Sans';font-weight:400 600;src:url(fonts/nunito-sans-latin-400-normal.woff2)}
+@font-face{font-family:'Nunito Sans';font-weight:700 800;src:url(fonts/nunito-sans-latin-700-normal.woff2)}
+
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12132a);--ink:light-dark(#15162e,#f1f1fa);--mut:light-dark(#5a5c78,#a9abc8);--line:light-dark(#dcddea,#33355a);--blue:light-dark(#2b35d8,#8088ff);--soft:light-dark(#eeeffd,#1d1f42);--sun:#ffd21f;--hero:#2730c9}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:22ch}h2{font-size:clamp(26px,3.2vw,38px)}h3{font-size:20px}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.hero{background:var(--hero);color:#fff;color-scheme:dark}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-weight:700;margin-bottom:22px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;margin:22px 0 8px}
+.figs .big{font-size:clamp(34px,5.4vw,64px);font-weight:800}.figs div:last-child .big{color:var(--sun)}
+.figs span{display:block;line-height:1.35}
+svg{display:block;width:100%;overflow:visible}svg text{font:600 13px "Nunito Sans",sans-serif;fill:currentColor}
+.note{font-size:15px;color:var(--mut);margin-top:12px}.hero .note{color:#dfe1ff}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px 48px;margin-top:24px}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px 40px}
+.facts .big{display:block;font-size:40px;font-weight:800;color:var(--blue)}
+.soft{background:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 8px;align-items:center}
+button,select{font:700 16px "Nunito Sans",sans-serif;min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 92px 74px 20px;gap:4px 16px;padding:14px 0;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary b{display:block;line-height:1.3}summary .f{color:var(--mut);font-size:15px}summary .n{text-align:right;font-weight:800;line-height:1.2}summary .n small{display:block;font-weight:600;color:var(--mut);font-size:13px}
+summary::after{content:"";width:9px;height:9px;border:solid var(--mut);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}details[open] summary::after{transform:rotate(-135deg)}
+.body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px 48px;padding:4px 0 28px}
+.body h3{font-size:18px;margin-bottom:4px}.body p+h3,.body div+h3{margin-top:16px}.body ul{margin:0;padding-left:1.1em}.body li{margin-bottom:6px}
+.kv{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;color:var(--mut);font-size:15px}.kv b{color:var(--ink)}
+a{color:var(--blue);font-weight:700}
+#tip{position:fixed;pointer-events:none;background:#15162e;color:#fff;border:1px solid #5a5c78;font-size:14px;line-height:1.35;padding:7px 11px;border-radius:8px;max-width:240px;z-index:9;white-space:pre-line}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:15px;margin-top:10px}td,th{text-align:right;padding:6px 12px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left;padding-left:0}
+.tb summary{display:block;font-weight:700;color:var(--blue);min-height:44px}.tb summary::after{display:none}.tb,.tb:last-child{border:0;margin-top:14px}
+@media(max-width:560px){summary{grid-template-columns:minmax(0,1fr) 62px 14px}summary .s{display:none}.figs{gap:14px}.figs span{font-size:14px}}
+
+.act{display:flex;flex-wrap:wrap;gap:8px}.top{align-items:center}.hero button,.hero select{background:transparent;color:#fff;border-color:#8f95ff}.hero option{color:#111;background:#fff}
+button:disabled{opacity:.55;cursor:default}.main,.hero #run{background:var(--sun);border-color:var(--sun);color:#15162e}
+#msg{background:#fff;color:#15162e;padding:10px 16px;border-radius:12px;margin-bottom:20px;max-width:none;font-weight:700}
+.steps{padding:0 0 0 1.4em;max-width:76ch;margin:24px 0 0}.steps li{padding:0 0 22px 8px}.steps li::marker{font:800 20px "Baloo 2";color:var(--blue)}.steps a{display:inline-block;margin-right:14px}.steps button{margin-top:8px}
+dialog{border:0;border-radius:20px;padding:28px;background:var(--bg);color:var(--ink);width:min(480px,92vw)}dialog::backdrop{background:#0008}
+label{display:grid;gap:4px;font-weight:700;margin-top:16px}label.chk{display:flex;gap:10px;align-items:center}input[type=date]{font:16px "Nunito Sans";min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}input[type=checkbox]{width:20px;height:20px}.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}[hidden]{display:none!important}
+
+.why{list-style:none;padding:0;margin:24px 0 0;max-width:900px}.why li{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:4px 32px;padding:18px 0;border-top:1px solid var(--line)}.why .gain{text-align:right;color:var(--mut);font-size:15px;line-height:1.3}.why .gain b{display:block;color:var(--blue);font-size:32px;font-weight:800}.why p+p{margin-top:6px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 24px;margin:8px 0 24px}.pick select{width:100%;text-overflow:ellipsis}
+#cr ul{margin:12px 0;padding-left:1.1em;max-width:76ch}#cr li{margin-bottom:8px}
+@media(max-width:560px){.why li{grid-template-columns:minmax(0,1fr)}.why .gain{text-align:left}}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-PT"><head><meta charset="utf-8"><title>Stats do canal</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://www.googleapis.com https://youtubeanalytics.googleapis.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#2730c9">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Stats"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="iphone.css"></head><body>
+<header class="band hero"><div class="in">
+ <div class="top"><b id="ch">Stats do canal</b><span class="act"><select id="hist" aria-label="Análise guardada" hidden></select><button id="run" hidden>Analisar agora</button><button id="cfg">Definições</button></span></div>
+ <p id="msg" role="status" hidden></p>
+ <div id="heroBody"><h1 id="h1"></h1><div class="figs" id="figs"></div><svg id="fan" height="280" role="img" aria-label="Subscritores e previsão a 30 dias"></svg><p class="note" id="fn"></p></div>
+</div></header>
+<section id="install" class="band" hidden><div class="in"><h2>Instala no iPhone</h2><p>Faz isto no Safari. Só depois de instalada é que ligas a conta Google, já dentro da app.</p>
+<ol class="steps">
+<li>Toca em <b>Partilhar</b>, o quadrado com a seta para cima. Se não o vires, está no menu dos três pontos.</li>
+<li>Escolhe <b>Adicionar ao ecrã principal</b>. Se aparecer a opção para abrir como app web, deixa-a ligada.</li>
+<li>Toca em <b>Adicionar</b> e abre a app pelo ícone novo.</li>
+</ol></div></section>
+<section id="setup" class="band" hidden><div class="in"><h2>Liga o teu canal</h2><p>A app só lê os números: não consegue publicar, alterar nem apagar nada. As análises ficam guardadas só neste iPhone.</p>
+<ol class="steps">
+<li>Toca no botão e escolhe a conta Google que é dona do canal.</li>
+<li>O Google avisa que a app não foi verificada, porque é só tua. Continua.</li>
+<li>Marca as <b>duas permissões</b> do YouTube.</li>
+</ol><p class="row"><button id="login" class="main">Ligar conta Google</button></p><p id="noclient" class="note" hidden>Esta versão ainda não está ligada ao Google.</p><button id="client" hidden></button><span id="cok" hidden></span></div></section>
+<main id="main" hidden>
+<section class="band"><div class="in"><h2>A semana</h2><p id="wk"></p><div class="two"><div><h3>Visualizações por dia</h3><svg id="dv" height="210"></svg></div><div><h3>Subscritores ganhos (azul) e perdidos (laranja)</h3><svg id="ds" height="210"></svg></div></div><ul class="facts" id="facts"></ul></div></section>
+<section class="band soft"><div class="in"><h2>O que mudar primeiro</h2><ul class="facts" id="fix"></ul></div></section>
+<section class="band"><div class="in"><h2>Porque é que não cresces mais depressa</h2><p id="gv"></p><ol class="why" id="gr"></ol><p class="note" id="gn"></p></div></section>
+<section class="band soft"><div class="in"><h2>Porque é que um vídeo rendeu menos do que o outro</h2><p>Escolhe dois vídeos. A app diz o que os separou.</p><div class="pick"><label>Um vídeo<select id="ca"></select></label><label>Outro vídeo<select id="cb"></select></label></div><div id="cr" role="status"></div></div></section>
+<section class="band"><div class="in"><h2>O que está a falhar em cada vídeo</h2><p>Cada vídeo é comparado com o teu próprio normal. Abre um para veres onde perde pessoas e o que mudar.</p><div class="ctl" id="ctl"></div><div id="list"></div><p class="note">O diagnóstico vem dos números, não das imagens: diz em que segundo procurar, e a causa confirmas tu ao rever o trecho. Os dados do YouTube chegam com 2 a 3 dias de atraso.</p></div></section>
+</main>
+<footer class="band foot"><div class="in"><p>Stats do canal lê as estatísticas do teu canal de YouTube, só para consulta, e diz o que falhou em cada vídeo, como correu a semana e quantos subscritores podes ganhar em 30 dias.</p><p><a href="privacidade.html">Política de privacidade</a></p></div></footer>
+<dialog id="dlg"><form method="dialog"><h2>Definições</h2>
+<label>Dia da análise<select id="sDay"><option value="1">Segunda-feira</option><option value="2">Terça-feira</option><option value="3">Quarta-feira</option><option value="4">Quinta-feira</option><option value="5">Sexta-feira</option><option value="6">Sábado</option><option value="0">Domingo</option></select></label>
+<label>Hora<select id="sHour"></select></label>
+<label>O método atual começou em<input type="date" id="sMethod"></label>
+<p class="note">A previsão só conta os dias a partir desta data, até um máximo de 28.</p>
+<input type="checkbox" id="sLogin" hidden>
+<p class="note">O iPhone não deixa a app trabalhar fechada: a análise é feita quando a abrires depois desta hora.</p>
+<p class="row"><button class="main" value="save">Guardar</button><button value="cancel">Fechar</button><button type="button" id="logout">Desligar conta</button></p><p class="note" id="ver"></p></form></dialog>
+<div id="tip" hidden></div><script src="comum.js"></script><script src="ligacao.js"></script><script src="app.js"></script></body></html>
