@@ -1,0 +1,19 @@
+{
+ "id": "./",
+ "name": "As minhas contas",
+ "short_name": "Contas",
+ "lang": "pt-PT",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0b1f4b",
+ "theme_color": "#0b1f4b",
+ "icons": [
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}
