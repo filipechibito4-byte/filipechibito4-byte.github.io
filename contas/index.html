@@ -5,7 +5,7 @@
 <title>As minhas contas</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#0b1f4b">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#1554d1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Contas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icone-180.png"><link rel="icon" href="icone-512.png">
@@ -14,46 +14,48 @@
 <body>
 <div id="install" hidden>
   <header class="band"><div class="in"><h1>As minhas contas</h1><p class="q" style="margin-top:10px">Instala primeiro no iPhone. Os teus dados ficam guardados dentro da app instalada.</p></div></header>
-  <section class="b in"><h2>Como instalar no Safari</h2><ol>
+  <section class="b"><h2>Como instalar no Safari</h2><ol>
     <li>Toca em <b>Partilhar</b>, o quadrado com a seta para cima. Se não o vires, está no menu dos três pontos.</li>
     <li>Escolhe <b>Adicionar ao ecrã principal</b>. Se aparecer a opção para abrir como app web, deixa-a ligada.</li>
     <li>Toca em <b>Adicionar</b> e abre a app pelo ícone novo.</li></ol></section>
 </div>
 <div id="v-inicio">
   <header class="band"><div class="in">
-    <p class="q" id="hq">Podes gastar</p>
-    <p class="huge" id="spend">A carregar…</p>
-    <p class="q" id="hday"></p>
-    <div class="eq" id="eq" hidden>
-      <div><span>Saldo atual</span><b id="bal"></b></div>
-      <div><span>Guardar para os objetivos este mês</span><b id="res"></b></div>
-    </div>
-    <p style="margin-top:18px"><button type="button" id="setbal" hidden>Acertar saldo</button></p>
+    <p class="q" id="hq">Saldo atual</p>
+    <p class="huge" id="bal">A carregar…</p>
+    <p class="q" id="hsub"></p>
+    <button type="button" id="setbal" hidden>Acertar saldo</button>
   </div></header>
-  <section class="b in"><h2 id="mtitle"></h2><div class="kv" id="mkv"></div></section>
-  <section class="b in"><h2>Objetivos</h2><div id="hgoals"></div></section>
-  <section class="b in" id="sec-app" hidden><h2>Cópia dos teus dados</h2><p id="lastcopy"></p>
+  <section class="b" id="spcard" hidden>
+    <p class="q">Podes gastar</p>
+    <p class="huge" id="spend"></p>
+    <p class="sm" id="hday"></p>
+    <div class="kv"><div><span>A guardar para os objetivos</span><b id="res"></b></div></div>
+  </section>
+  <section class="b"><h2 id="mtitle"></h2><div class="kv" id="mkv"></div></section>
+  <section class="b"><h2>Objetivos</h2><div id="hgoals"></div></section>
+  <section class="b" id="sec-app" hidden><h2>Cópia dos teus dados</h2><p id="lastcopy"></p>
     <div class="two" style="margin-top:12px"><button type="button" id="bcopy">Guardar cópia</button><button type="button" id="brest">Repor cópia</button></div></section>
-  <section class="b in" id="sec-claude" hidden><h2>App sem o Claude</h2><p>Instala a app no iPhone a partir de <a href="https://filipechibito4-byte.github.io/contas/">filipechibito4-byte.github.io/contas</a>. Para levares o que já registaste, copia aqui os dados e, na app, toca em "Repor cópia" e cola.</p>
+  <section class="b" id="sec-claude" hidden><h2>App sem o Claude</h2><p>Instala a app no iPhone a partir de <a href="https://filipechibito4-byte.github.io/contas/">filipechibito4-byte.github.io/contas</a>. Para levares o que já registaste, copia aqui os dados e, na app, toca em "Repor cópia" e cola.</p>
     <button type="button" id="bclip" style="margin-top:12px">Copiar os meus dados</button></section>
 </div>
 <div id="v-despesas" hidden>
   <header class="band"><div class="in"><div class="top"><h1>Despesas</h1></div>
     <div class="nav"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><span class="mn"></span><button type="button" data-m="1" aria-label="Mês seguinte">›</button></div>
     <p class="huge" id="tot"></p><p class="q" id="cmp"></p></div></header>
-  <section class="b in" id="six"><h2>Mês a mês</h2><svg class="ch" id="ecols" role="img" aria-label="Despesas dos últimos seis meses"></svg></section>
-  <section class="b in"><h2>Por categoria</h2><div id="cats"></div></section>
-  <section class="b in"><h2>O que foi</h2><ul id="dlist"></ul></section>
+  <section class="b" id="six"><h2>Mês a mês</h2><svg class="ch" id="ecols" role="img" aria-label="Despesas dos últimos seis meses"></svg></section>
+  <section class="b"><h2>Por categoria</h2><div id="cats"></div></section>
+  <section class="b"><h2>O que foi</h2><ul id="dlist"></ul></section>
 </div>
 <div id="v-objetivos" hidden>
   <header class="band"><div class="in"><div class="top"><h1>Objetivos</h1><button type="button" id="newgoal">Novo</button></div>
     <p class="huge" id="saved"></p><p class="q">já guardado</p></div></header>
-  <section class="b in"><p class="leg" id="gleg"><span class="p">o que devia ser</span><span>o que é</span><span class="g">diferença</span></p><div id="goals"></div></section>
+  <section class="b free"><p class="leg" id="gleg"><span class="p">o que devia ser</span><span>o que é</span><span class="g">diferença</span></p><div id="goals"></div></section>
 </div>
 <div id="v-movimentos" hidden>
   <header class="band"><div class="in"><div class="top"><h1>Movimentos</h1></div>
     <div class="nav" style="margin:0"><button type="button" data-m="-1" aria-label="Mês anterior">‹</button><span class="mn"></span><button type="button" data-m="1" aria-label="Mês seguinte">›</button></div></div></header>
-  <section class="b in"><div class="two">
+  <section class="b"><div class="two">
     <label>Mostrar<select id="filter"><option value="">Tudo</option><option value="desp">Despesas</option><option value="rec">Receitas</option><option value="poup">Poupança</option></select></label>
     <label>Procurar<input id="search" type="search" autocomplete="off"></label></div><ul id="mlist"></ul></section>
 </div>
@@ -104,10 +106,10 @@
 <dialog id="d-det" aria-labelledby="dname"><div class="sh">
   <div class="top"><h2 id="dname"></h2><button type="button" data-close>Fechar</button></div>
   <div id="dtop"></div>
-  <div><h2>O plano e a realidade</h2><p class="leg"><span class="p">o que devia ser</span><span>o que é</span><span class="g">diferença</span><span class="s">se continuares assim</span></p>
+  <div class="part"><h2>O plano e a realidade</h2><p class="leg"><span class="p">o que devia ser</span><span>o que é</span><span class="g">diferença</span><span class="s">se continuares assim</span></p>
   <svg class="ch" id="dline" role="img" aria-label="Dinheiro que devias ter e dinheiro que tens, mês a mês"></svg><p class="rd" id="dread" aria-live="polite"></p>
   <label>E se guardares por mês (€)<input id="sim" inputmode="decimal" autocomplete="off"></label><p class="rd" id="simout" aria-live="polite" style="min-height:0"></p></div>
-  <div id="dmon"><h2>Depósitos de cada mês</h2><svg class="ch" id="dcols" role="img" aria-label="Depósito de cada mês comparado com o plano"></svg><p class="rd" id="cread" aria-live="polite"></p>
+  <div id="dmon" class="part"><h2>Depósitos de cada mês</h2><svg class="ch" id="dcols" role="img" aria-label="Depósito de cada mês comparado com o plano"></svg><p class="rd" id="cread" aria-live="polite"></p>
   <details><summary>Ver todos os meses</summary><table><thead><tr><th>Mês</th><th>Devia ser</th><th>Foi</th><th>Diferença</th></tr></thead><tbody id="dtab"></tbody></table></details></div>
   <div class="two"><button type="button" class="go" id="ddep">Depositar</button><button type="button" id="dlev">Levantar</button></div>
   <button type="button" id="dedit">Editar objetivo</button>

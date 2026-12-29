@@ -107,15 +107,16 @@ const bar=(g,p)=>`<div class="prog" role="progressbar" aria-label="Progresso de 
 
 function home(cur){
   const has=ready&&acc,ps=goals.map(g=>[g,plan(g,cur)]);
-  $('eq').hidden=!has;$('setbal').hidden=!ready;$('setbal').textContent=has?'Acertar saldo':'Definir saldo';$('setbal').className=has?'':'go';
+  $('spcard').hidden=!has;$('setbal').hidden=!ready;$('setbal').textContent=has?'Acertar saldo':'Definir saldo';$('setbal').className=has?'':'go';
   if(ready){
     const bal=(acc?acc.start:0)+sum(items,toAcc),res=sum(ps,x=>x[1].due),s=bal-res;
     const d=new Date(),days=new Date(d.getFullYear(),d.getMonth()+1,0).getDate()-d.getDate()+1;
-    $('hq').textContent=has?'Podes gastar':'Para começar';
-    $('spend').textContent=has?eur(Math.max(0,s)):'Quanto tens na conta?';
-    $('hday').textContent=!has?'Com o teu saldo, a aplicação diz-te quanto podes gastar sem falhar os objetivos.'
-      :s<0?`Faltam ${eur(-s)} para cumprires os objetivos deste mês.`:days>1?`cerca de ${eur(Math.floor(s/days))} por dia até ao fim do mês`:'até ao fim do dia de hoje, o último do mês';
-    $('bal').textContent=eur(bal);$('res').textContent=res?'−'+eur(res):eur(0);
+    $('hq').textContent=has?'Saldo atual':'Para começar';
+    $('bal').textContent=has?eur(bal):'Quanto tens na conta?';
+    $('hsub').textContent=has?'':'Com o teu saldo, a aplicação diz-te quanto podes gastar sem falhar os objetivos.';
+    $('spend').textContent=eur(Math.max(0,s));
+    $('hday').textContent=s<0?`Faltam ${eur(-s)} para cumprires os objetivos deste mês.`:days>1?`cerca de ${eur(Math.floor(s/days))} por dia até ao fim do mês`:'até ao fim do dia de hoje, o último do mês';
+    $('res').textContent=res?'−'+eur(res):eur(0);
   }
   const its=items.filter(x=>x.date.slice(0,7)===cur),t=k=>sum(its.filter(x=>x.kind===k),x=>x.amount);
   $('mtitle').textContent=cap(mname(cur));
@@ -150,7 +151,7 @@ function monthly(){
 
 function goalTab(cur){
   $('saved').textContent=eur(sum(goals,g=>plan(g,cur).bal));$('newgoal').hidden=$('gleg').hidden=!ready||!goals.length;
-  $('goals').innerHTML=goals.map(g=>{const p=plan(g,cur);return`<button type="button" class="goal" data-g="${esc(g.id)}"><b>${esc(g.name)}</b><br><span class="miss">${p.miss?'Faltam '+eur(p.miss):'Objetivo atingido'}</span><svg class="ch" data-line="${esc(g.id)}" role="img" aria-label="Plano e realidade de ${esc(g.name)}"></svg><span class="sp sm"><span>${eur(p.bal)} de ${eur(g.target)}</span><span>${p.pct}%</span></span>${p.miss&&p.left>0?`<span class="sp" style="margin-top:8px"><span>Por mês até ${mname(g.month)}</span><strong>${eur(p.quota)}</strong></span>`:''}<span>${status(g,p)}</span></button>`}).join('')||none();
+  $('goals').innerHTML=goals.map(g=>{const p=plan(g,cur);return`<button type="button" class="goal" data-g="${esc(g.id)}"><b>${esc(g.name)}</b><span class="miss">${p.miss?'Faltam '+eur(p.miss):'Objetivo atingido'}</span><svg class="ch" data-line="${esc(g.id)}" role="img" aria-label="Plano e realidade de ${esc(g.name)}"></svg><span class="sp sm"><span>${eur(p.bal)} de ${eur(g.target)}</span><span>${p.pct}%</span></span>${p.miss&&p.left>0?`<span class="sp mes"><span>Por mês até ${mname(g.month)}</span><strong>${eur(p.quota)}</strong></span>`:''}<span class="st">${status(g,p)}</span></button>`}).join('')||none();
 }
 
 let geo=null,simv=0;
@@ -180,7 +181,7 @@ function detail(){
   const g=goals.find(g=>g.id===det);if(!g){if($('d-det').open)$('d-det').close();return}
   const cur=today().slice(0,7),p=plan(g,cur);
   $('dname').textContent=g.name;
-  $('dtop').innerHTML='<div class="kv">'+[['Guardado',eur(p.bal)],['Falta',eur(p.miss)],['Plano por mês',eur(p.fixed)],...(p.miss&&p.left>0&&!p.wait?[['Agora precisas por mês',eur(p.quota)]]:[])].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+`</div><p style="margin-top:12px">${status(g,p)}</p>`;
+  $('dtop').innerHTML='<div class="tiles">'+[['Guardado',eur(p.bal)],['Falta',eur(p.miss)],['Plano por mês',eur(p.fixed)],...(p.miss&&p.left>0&&!p.wait?[['Agora precisas',eur(p.quota)]]:[])].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')+`</div><p style="margin-top:16px">${status(g,p)}</p>`;
   simv=cents($('sim').value)||0;
   geo=lineSvg($('dline'),g,p,220,simv);$('dread').textContent=readLine(p,p.c);
   $('sim').parentElement.hidden=!p.miss;$('simout').textContent=pace(p,simv);
@@ -371,10 +372,11 @@ function reopen(){
   if(s.open==='d-det'&&s.v[FIELDS.indexOf('sim')]){$('sim').value=s.v[FIELDS.indexOf('sim')];detail()}
   if(s.open&&s.open!=='d-det'){FIELDS.forEach((f,i)=>{if(s.v[i])$(f).value=s.v[i]});$('k-'+s.k).checked=true;dated=s.dated;stamp();labels()}
 }
-function stop(t,m){$('hq').textContent='';$('spend').textContent=t;$('hday').textContent=m}
+function stop(t,m){$('hq').textContent='';$('bal').textContent=t;$('hsub').textContent=m}
 async function start(s){
   if(APP){
     navigator.serviceWorker?.register('sw.js').catch(()=>{});
+    if(navigator.serviceWorker?.controller)navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!document.querySelector('dialog[open]'))location.reload()},{once:true});
     const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
     if(ios&&!navigator.standalone&&!matchMedia('(display-mode: standalone)').matches){$('install').hidden=false;TABS.forEach(n=>$('v-'+n).hidden=true);$('tabs').hidden=true;return}
     navigator.storage?.persist?.().catch(()=>{});
