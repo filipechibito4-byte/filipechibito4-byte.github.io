@@ -90,6 +90,8 @@
     document.getElementById('noclient').hidden = !!CFG.client_id;
     if (back) auto(); else check();
     document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+    // Versão nova: mostra-a logo, a não ser que haja uma análise a correr (nesse caso fica para a próxima abertura)
+    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener('controllerchange', () => { if (!running) location.reload(); }, { once: true });
     if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});
     navigator.storage?.persist?.().catch(() => {});
   });

@@ -10,6 +10,13 @@
  <p id="msg" role="status" hidden></p>
  <div id="heroBody"><h1 id="h1"></h1><div class="figs" id="figs"></div><svg id="fan" height="280" role="img" aria-label="Subscritores e previsão a 30 dias"></svg><p class="note" id="fn"></p></div>
 </div></header>
+<nav id="tabs" role="tablist" aria-label="Partes da análise" hidden>
+<button role="tab" id="tab-resumo" data-t="resumo" aria-controls="p-resumo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-9M15 6h6v6"/></svg>Resumo</button>
+<button role="tab" id="tab-semana" data-t="semana" aria-controls="p-semana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V4M19 20v-10"/></svg>Semana</button>
+<button role="tab" id="tab-travoes" data-t="travoes" aria-controls="p-travoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 17H2zM12 10v4M12 17v.5"/></svg>Travões</button>
+<button role="tab" id="tab-videos" data-t="videos" aria-controls="p-videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM10 9l5 3-5 3z"/></svg>Vídeos</button>
+<button role="tab" id="tab-comparar" data-t="comparar" aria-controls="p-comparar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 7h5v10H3zM16 7h5v10h-5z"/></svg>Comparar</button>
+</nav>
 <section id="install" class="band" hidden><div class="in"><h2>Instala no iPhone</h2><p>Faz isto no Safari. Só depois de instalada é que ligas a conta Google, já dentro da app.</p>
 <ol class="steps">
 <li>Toca em <b>Partilhar</b>, o quadrado com a seta para cima. Se não o vires, está no menu dos três pontos.</li>
@@ -23,11 +30,14 @@
 <li>Marca as <b>duas permissões</b> do YouTube.</li>
 </ol><p class="row"><button id="login" class="main">Ligar conta Google</button></p><p id="noclient" class="note" hidden>Esta versão ainda não está ligada ao Google.</p><button id="client" hidden></button><span id="cok" hidden></span></div></section>
 <main id="main" hidden>
-<section class="band"><div class="in"><h2>A semana</h2><p id="wk"></p><div class="two"><div><h3>Visualizações por dia</h3><svg id="dv" height="210"></svg></div><div><h3>Subscritores ganhos (azul) e perdidos (laranja)</h3><svg id="ds" height="210"></svg></div></div><ul class="facts" id="facts"></ul></div></section>
-<section class="band soft"><div class="in"><h2>O que mudar primeiro</h2><ul class="facts" id="fix"></ul></div></section>
-<section class="band"><div class="in"><h2>Porque é que não cresces mais depressa</h2><p id="gv"></p><ol class="why" id="gr"></ol><p class="note" id="gn"></p></div></section>
-<section class="band soft"><div class="in"><h2>Porque é que um vídeo rendeu menos do que o outro</h2><p>Escolhe dois vídeos. A app diz o que os separou.</p><div class="pick"><label>Um vídeo<select id="ca"></select></label><label>Outro vídeo<select id="cb"></select></label></div><div id="cr" role="status"></div></div></section>
-<section class="band"><div class="in"><h2>O que está a falhar em cada vídeo</h2><p>Cada vídeo é comparado com o teu próprio normal. Abre um para veres onde perde pessoas e o que mudar.</p><div class="ctl" id="ctl"></div><div id="list"></div><p class="note">O diagnóstico vem dos números, não das imagens: diz em que segundo procurar, e a causa confirmas tu ao rever o trecho. Os dados do YouTube chegam com 2 a 3 dias de atraso.</p></div></section>
+<div role="tabpanel" id="p-resumo" aria-labelledby="tab-resumo"><section class="band" id="topo"><div class="in"><h2>O que mais te está a prejudicar</h2><div id="worst"></div></div></section>
+<section class="band soft"><div class="in"><h2>O que mudar primeiro</h2><ul class="facts" id="fix"></ul></div></section></div>
+<div role="tabpanel" id="p-semana" aria-labelledby="tab-semana" hidden><section class="band"><div class="in"><h2>A semana</h2><p id="wk"></p><ul class="facts" id="facts"></ul><div class="two"><div><h3>Visualizações por dia</h3><svg id="dv" height="210"></svg></div><div><h3>Subscritores ganhos (azul) e perdidos (laranja)</h3><svg id="ds" height="210"></svg></div><div><h3>Quantos ficam depois do primeiro instante, em %</h3><svg id="de" height="210"></svg></div><div><h3>Vídeos publicados por dia</h3><svg id="dp" height="210"></svg></div></div></div></section></div>
+<div role="tabpanel" id="p-travoes" aria-labelledby="tab-travoes" hidden><section class="band"><div class="in"><h2>Os vídeos que te estão a prejudicar</h2><p id="hv"></p><div id="rank"></div><div id="bad"></div></div></section>
+<section class="band soft"><div class="in"><h2>Porque é que não cresces mais depressa</h2><p id="gv"></p><ol class="why" id="gr"></ol><p class="note" id="gn"></p></div></section>
+<section class="band"><div class="in"><h2>O que está a ajudar</h2><p>Estes puxam o canal para cima. Faz mais como eles.</p><div id="good" class="two"></div></div></section></div>
+<div role="tabpanel" id="p-videos" aria-labelledby="tab-videos" hidden><section class="band"><div class="in"><h2>Todos os vídeos</h2><p>Cada vídeo é comparado com o teu próprio normal. Abre um para veres onde perde pessoas e o que mudar.</p><div class="ctl" id="ctl"></div><div id="list"></div><p class="note">O diagnóstico vem dos números, não das imagens: diz em que segundo procurar, e a causa confirmas tu ao rever o trecho. Os dados do YouTube chegam com 2 a 3 dias de atraso.</p></div></section></div>
+<div role="tabpanel" id="p-comparar" aria-labelledby="tab-comparar" hidden><section class="band"><div class="in"><h2>Porque é que um vídeo rendeu menos do que o outro</h2><p>Escolhe dois vídeos. A app diz o que os separou.</p><div class="pick"><label>Um vídeo<select id="ca"></select></label><label>Outro vídeo<select id="cb"></select></label></div><div id="cr" role="status"></div></div></section></div>
 </main>
 <footer class="band foot"><div class="in"><p>Stats do canal lê as estatísticas do teu canal de YouTube, só para consulta, e diz o que falhou em cada vídeo, como correu a semana e quantos subscritores podes ganhar em 30 dias.</p><p><a href="privacidade.html">Política de privacidade</a></p></div></footer>
 <dialog id="dlg"><form method="dialog"><h2>Definições</h2>

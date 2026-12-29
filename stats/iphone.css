@@ -6,3 +6,4 @@ body{min-height:100vh;min-height:100dvh}
 button,select,summary,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 input,select{max-width:100%}
 dialog{max-height:88dvh;overflow:auto}
+body[data-tab] .foot{display:none}
